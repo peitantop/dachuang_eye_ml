@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  eye-disease-api:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./fuchuang_uestc:/app/fuchuang_uestc
+      - ./model:/app/model
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 2G
